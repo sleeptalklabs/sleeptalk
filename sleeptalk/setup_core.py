@@ -112,7 +112,7 @@ PRODUCT_AGENTS = (
     ("codex", "Codex"),
     ("cursor", "Cursor"),
     ("openclaw", "OpenClaw (preview)"),
-    ("model", "Just a model — no agent, no tools; one OpenRouter, OpenAI, or Anthropic key"),
+    ("model", "Just a model — local or hosted, including abliterated models, no tools"),
 )
 AGENT_LABELS = dict(PRODUCT_AGENTS)
 # Connection-specific registrations reached through a product entry.

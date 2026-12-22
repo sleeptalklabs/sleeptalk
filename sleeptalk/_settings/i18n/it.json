@@ -341,7 +341,7 @@
  "Vendor": "Fornitore",
  "Model vendor": "Fornitore del modello",
  "Endpoint base URL": "URL di base dell'endpoint",
- "An OpenAI-compatible HTTPS endpoint; most end in /v1.": "Un endpoint HTTPS compatibile con OpenAI; la maggior parte termina con /v1.",
+ "Use HTTPS or local HTTP. A local server can run without an API key.": "Usa HTTPS o HTTP locale. Un server locale può funzionare senza chiave API.",
  "Model": "Modello",
  "Ollama isn't answering on this computer; start it, or type a model name.": "Ollama non risponde su questo computer; avvialo o scrivi il nome di un modello.",
  "Checked with the vendor, then kept in this computer's private store; the profile only references it.": "Verificata con il fornitore, poi conservata nell'archivio privato di questo computer; il profilo vi fa solo riferimento.",

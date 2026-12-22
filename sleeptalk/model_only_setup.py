@@ -25,6 +25,7 @@ VENDORS: tuple[tuple[str, str], ...] = (
     ("openai", "OpenAI"),
     ("anthropic", "Anthropic"),
     (OLLAMA_VENDOR, "Ollama — models on this machine, no key"),
+    ("mlx", "MLX — local Josiefied Qwen3 (abliterated) on port 18367"),
     (OTHER_VENDOR, "Other OpenAI-compatible endpoint — paste its base URL"),
 )
 VENDOR_LABELS = dict(VENDORS)
@@ -192,7 +193,7 @@ async def vendor_models(vendor: str, key: str = "") -> list[str]:
     name = normalize_vendor(vendor)
     if name == OLLAMA_VENDOR:
         return await ollama_models(PRESETS[OLLAMA_VENDOR]["base_url"])
-    if name == OTHER_VENDOR or name not in PRESETS:
+    if name in {OTHER_VENDOR, "mlx"} or name not in PRESETS:
         return []
     headers: dict[str, str] = {}
     url = PRESETS[name]["base_url"] + "/models"

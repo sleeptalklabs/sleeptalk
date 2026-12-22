@@ -319,17 +319,22 @@ async def test_choose_ollama_typed_name_from_the_list(monkeypatch, store):
     assert answers.model == "mistral"
 
 
-async def test_ollama_answers_file_needs_no_key(tmp_path, monkeypatch, store):
+@pytest.mark.parametrize("vendor", ["ollama", "mlx"])
+async def test_local_answers_file_needs_no_key(tmp_path, monkeypatch, store, vendor):
     from sleeptalk.setup import ensure_setup
 
     monkeypatch.setattr("sleeptalk.setup.ensure_dependencies", lambda *args, **kwargs: ())
-    answers = answers_from_mapping({"agent_type": "model", "model_vendor": "ollama", "model": "llama3.2", "name": "Local",
+    model = "llama3.2" if vendor == "ollama" else "mlx-community/Josiefied-Qwen3-0.6B-abliterated-v2-4bit"
+    assert vendor != "mlx" or setup.default_model(vendor) == model
+    answers = answers_from_mapping({"agent_type": "model", "model_vendor": vendor, "model": model, "name": "Local",
                                     "stt_key": "s", "tts_key": "t", "workspace_dir": str(tmp_path)})
     assert "model_key" not in required_answer_fields(answers)
     assert await wizard.validate_answers(answers, live=False) == []
     result = await ensure_setup(answers, profiles_dir=tmp_path / "profiles", env_path=tmp_path / ".env", live=False)
     assert result.ready, result.messages
     parsed = tomllib.loads((tmp_path / "profiles" / "local.toml").read_text())
+    assert parsed["agent"]["model"] == model
+    assert setup.vendor_for_base_url(parsed["agent"]["auth"]["base_url"]) == vendor
     assert store.get(parsed["agent"]["auth"]["credential_ref"]) == setup.PLACEHOLDER_KEY
 
 

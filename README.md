@@ -4,10 +4,10 @@
 </h2>
 
 <p align="center">
-  <strong>Built for voice. Keep talking while your agents work.</strong><br>
-  Talk to Claude Code, Codex, Hermes, and other agents by voice.<br>
-  Hand off long-running tasks, keep discussing ideas, and steer several background workers<br>
-  without waiting for each task to finish. Open source, with cloud or local speech.
+  <strong>Talk to your models, out loud.</strong><br>
+  Open-source voice calls with local and hosted AI, including abliterated models.<br>
+  Run speech and inference on your computer, or connect a provider of your choice.<br>
+  Bring an agent when you want tools and background workers.
 </p>
 
 <p align="center">
@@ -25,6 +25,14 @@
   <a href="https://github.com/sleeptalklabs/sleeptalk/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-yellow" alt="MIT"></a>
 </p>
 
+
+## Try an abliterated model
+
+[Start a call with Josiefied Qwen3 on Apple silicon](https://github.com/sleeptalklabs/sleeptalk/blob/main/docs/model-only.md#talk-to-an-abliterated-model)
+or choose a model you already have in Ollama. In terminal setup, select
+**Just a model → Cascade**. For a fully local conversation after setup, use
+**Local speech** and a same-computer call. No model API key or agent required
+for this setup.
 
 ## Features
 
@@ -46,7 +54,9 @@ agent and voice route. Start with [background workers](https://github.com/sleept
 
 ## Get started
 
-**Paste this into your agent.** Open your agent in the project you want to use,
+**For direct model calls**, [install from your terminal](#terminal-install) and follow the [model guide](https://github.com/sleeptalklabs/sleeptalk/blob/main/docs/model-only.md).
+
+**For agent calls, paste this into your agent.** Open your agent in the project you want to use,
 then send this prompt:
 
 ```text
@@ -64,7 +74,9 @@ computer or your phone. Agent login and local model downloads may need
 additional steps. The [agent setup guide](https://github.com/sleeptalklabs/sleeptalk/blob/main/docs/agent-setup.md) covers installation,
 workspace selection, readiness checks, and phone versus same-computer calls.
 
-**Or install from your terminal.** On macOS or Ubuntu with Python 3.11 or newer,
+### Terminal install
+
+On macOS or Ubuntu with Python 3.11 or newer,
 open a terminal in your project and paste:
 
 ```bash

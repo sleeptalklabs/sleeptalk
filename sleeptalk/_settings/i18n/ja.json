@@ -341,7 +341,7 @@
  "Vendor": "ベンダー",
  "Model vendor": "モデルのベンダー",
  "Endpoint base URL": "エンドポイントのベース URL",
- "An OpenAI-compatible HTTPS endpoint; most end in /v1.": "OpenAI 互換の HTTPS エンドポイントです。多くは /v1 で終わります。",
+ "Use HTTPS or local HTTP. A local server can run without an API key.": "HTTPS またはローカル HTTP を使用します。ローカルサーバーでは API キーを省略できます。",
  "Model": "モデル",
  "Ollama isn't answering on this computer; start it, or type a model name.": "このコンピューターで Ollama が応答していません。起動するか、モデル名を入力してください。",
  "Checked with the vendor, then kept in this computer's private store; the profile only references it.": "ベンダーで確認してから、このコンピューターの非公開ストアに保管します。プロファイルはそれを参照するだけです。",
