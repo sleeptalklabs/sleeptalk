@@ -320,7 +320,7 @@ async def choose_model_vendor(answers: WizardAnswers, console, store) -> str | N
     ]
     current = setup.normalize_vendor(answers.model_vendor) if answers.model_vendor else setup.DEFAULT_VENDOR
     vendor = await questionary.select(
-        "Which model vendor is the key from?",
+        "Where is your model running?",
         choices=vendor_choices,
         default=next((c for c in vendor_choices if c.value == current), None),
     ).ask_async()
@@ -332,7 +332,7 @@ async def choose_model_vendor(answers: WizardAnswers, console, store) -> str | N
     while True:
         if vendor == setup.OTHER_VENDOR:
             base_url = await _ask_text(
-                "HTTPS base URL of the OpenAI-compatible endpoint (ends in /v1 for most):",
+                "OpenAI-compatible base URL (HTTPS or local HTTP, usually ending in /v1):",
                 default=base_url,
             )
             if base_url == _BACK:
@@ -369,6 +369,8 @@ async def choose_model_vendor(answers: WizardAnswers, console, store) -> str | N
                 model = ""
         else:
             console.print(f"[yellow]{setup.unreachable_ollama_message(choice.base_url)}[/]")
+    if vendor == "mlx":
+        console.print(f"[dim]Start the local server first: mlx_lm.server --model {setup.default_model(vendor)} --port 18367[/]")
     if not model:
         model = await _ask_text("Model name:", default=remembered or setup.default_model(vendor))
         if model == _BACK:

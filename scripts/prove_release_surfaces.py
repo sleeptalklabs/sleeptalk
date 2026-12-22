@@ -341,7 +341,7 @@ def prove_failure_injection(venvs: dict[str, Venv], homes: dict[str, Path], work
 
     # A bundled model is corrupt: loaders fail fast with a clear error instead of hanging.
     code = r'''
-import shutil, time
+import os, time
 from sleeptalk.voice_loop.models import bundled_model_path
 from sleeptalk.voice_loop.vad import SileroOnnxRuntimeModel
 from sleeptalk.voice_loop.smart_turn import SmartTurnScorer
@@ -351,9 +351,12 @@ loaders = {
 }
 for name, load in loaders.items():
     path = bundled_model_path(name)
-    shutil.copy(path, path + ".intact")
+    # uv can hard-link installed files to its shared cache. Swap the directory
+    # entry so the deliberate corruption never writes to the original inode.
+    original = os.stat(path)
+    os.rename(path, path + ".intact")
     try:
-        with open(path, "r+b") as handle:
+        with open(path, "xb") as handle:
             handle.write(b"\0" * 4096)
             handle.truncate(8192)
         started = time.monotonic()
@@ -365,7 +368,8 @@ for name, load in loaders.items():
         else:
             raise AssertionError(f"{name} loaded a corrupt model")
     finally:
-        shutil.move(path + ".intact", path)
+        os.replace(path + ".intact", path)
+    assert os.path.samestat(original, os.stat(path)), name
     load()
 print("ok")
 '''

@@ -1549,10 +1549,10 @@ function agentQuestions(id, draft, onChange) {
     const vendor = vendors.find(v => v.id === m.vendor) || vendors[0];
     const cur = (agentOpts && agentOpts.current) || {};
     box.append(el("p", "hint", t("Just a model: it talks and remembers this conversation, and nothing else. No tools, no files.")));
-    const vbox = selectBox(vendors.map(v => ({value: v.id, label: v.label})), m.vendor, v => { m.vendor = v; const info = vendors.find(x => x.id === v); m.model = info ? info.default_model : ""; m.keep = !!cur.has_model_key && cur.vendor === v; m.reuse = undefined; m.list = null; onChange(); }, t("Vendor"));
+    const vbox = selectBox(vendors.map(v => ({value: v.id, label: v.label})), m.vendor, v => { m.vendor = v; m.key = ""; const info = vendors.find(x => x.id === v); m.model = info ? info.default_model : ""; m.keep = !!cur.has_model_key && cur.vendor === v; m.reuse = undefined; m.list = null; onChange(); }, t("Vendor"));
     vbox.addEventListener("click", e => e.stopPropagation());
     box.append(field(t("Model vendor"), vbox));
-    if (m.vendor === "other") { const url = input("https://…/v1"); url.value = m.base_url; url.addEventListener("input", () => { m.base_url = url.value; }); url.addEventListener("click", e => e.stopPropagation()); box.append(field(t("Endpoint base URL"), url, el("p", "hint", t("An OpenAI-compatible HTTPS endpoint; most end in /v1.")))); }
+    if (m.vendor === "other") { const url = input("https://…/v1"); url.value = m.base_url; url.addEventListener("input", () => { m.base_url = url.value; m.keep = false; onChange(false); }); url.addEventListener("click", e => e.stopPropagation()); box.append(field(t("Endpoint base URL"), url, el("p", "hint", t("Use HTTPS or local HTTP. A local server can run without an API key.")))); }
     // The vendor's models, searchable by typing; any name can still be typed.
     const needsKey = m.vendor === "openai" || m.vendor === "anthropic";
     if (m.vendor !== "other" && !m.list && (!needsKey || m.keep || m.key.trim())) {
@@ -1576,7 +1576,9 @@ function agentQuestions(id, draft, onChange) {
       : listed.length ? el("p", "hint", t("Type to search {n} models", {n: listed.length}))
       : m.vendor === "ollama" && Array.isArray(m.list) && !m.list.length ? el("p", "hint warn", t("Ollama isn't answering on this computer; start it, or type a model name.")) : null;
     box.append(field(t("Model"), modelField, options, note));
-    if (m.vendor !== "ollama") {
+    if (m.vendor === "mlx") {
+      box.append(el("p", "hint", "mlx_lm.server --model " + vendor.default_model + " --port 18367"));
+    } else if (m.vendor !== "ollama") {
       const parts = [];
       const found = modelKeySource(draft);
       if (m.keep) { const saved = el("div", "saved"); saved.append(el("span", "dot"), el("span", "", t("Saved in this computer's private store"))); const rep = el("button", "linkbtn", t("Replace")); rep.type = "button"; rep.addEventListener("click", e => { e.stopPropagation(); m.keep = false; m.reuse = false; onChange(); }); saved.append(rep); parts.push(saved); }
@@ -1605,12 +1607,21 @@ function modelKeySource(draft) {
   return r.source === "speech" ? t("Uses the {vendor} key speech already uses", {vendor}) : t("Uses your {vendor} key from {source}", {vendor, source: r.label});
 }
 const modelReuse = draft => { const m = draft.model; return !m.keep && !m.key.trim() && m.reuse !== false && !!modelKeySource(draft); };
+function localModelEndpoint(m) {
+  if (m.vendor === "ollama" || m.vendor === "mlx") return true;
+  if (m.vendor !== "other") return false;
+  try {
+    const url = new URL(m.base_url);
+    return ["http:", "https:"].includes(url.protocol) &&
+      (["localhost", "[::1]"].includes(url.hostname) || /^127[.]\d+[.]\d+[.]\d+$/.test(url.hostname));
+  } catch { return false; }
+}
 // Whether this agent's answers are complete enough to save.
 function agentDraftReady(a, draft) {
   if (!a || !a.ready) return false;
   if (a.id === "openclaw" && draft.openclaw.token_source === "paste" && !draft.openclaw.token.trim()) return false;
   if (a.id === "hermes" && (!draft.hermes.found || draft.hermes.found === "checking")) return false;
-  if (a.id === "model" && draft.model.vendor !== "ollama" && !draft.model.keep && !draft.model.key.trim() && !modelReuse(draft)) return false;
+  if (a.id === "model" && !localModelEndpoint(draft.model) && !draft.model.keep && !draft.model.key.trim() && !modelReuse(draft)) return false;
   if (a.id === "own") { const o = draft.own; if ((o.kind === "command" || o.kind === "acp") && !o.command.trim()) return false; if ((o.kind === "http" || o.kind === "bridge") && !o.url.trim()) return false; }
   return true;
 }

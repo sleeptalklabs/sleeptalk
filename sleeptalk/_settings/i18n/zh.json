@@ -341,7 +341,7 @@
  "Vendor": "服务商",
  "Model vendor": "模型服务商",
  "Endpoint base URL": "端点基础 URL",
- "An OpenAI-compatible HTTPS endpoint; most end in /v1.": "兼容 OpenAI 的 HTTPS 端点；大多以 /v1 结尾。",
+ "Use HTTPS or local HTTP. A local server can run without an API key.": "使用 HTTPS 或本地 HTTP。本地服务器可以不使用 API 密钥。",
  "Model": "模型",
  "Ollama isn't answering on this computer; start it, or type a model name.": "Ollama 在这台电脑上没有响应；请启动它，或输入模型名称。",
  "Checked with the vendor, then kept in this computer's private store; the profile only references it.": "先通过服务商验证，然后保存在这台电脑的私密存储中；配置中只保存对它的引用。",

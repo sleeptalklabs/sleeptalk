@@ -65,6 +65,13 @@ PRESETS: dict[str, dict[str, str]] = {
         "model": "claude-opus-5",
         "console": "https://console.anthropic.com/settings/keys",
     },
+    "mlx": {
+        "label": "MLX",
+        "protocol": "openai-completions",
+        "base_url": "http://127.0.0.1:18367/v1",
+        "model": "mlx-community/Josiefied-Qwen3-0.6B-abliterated-v2-4bit",
+        "console": "",
+    },
     "ollama": {
         "label": "Ollama",
         "protocol": "openai-completions",

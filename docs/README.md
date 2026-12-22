@@ -24,7 +24,7 @@ talking while tasks run.
 - [Where your keys live](your-keys.md). No account, no server: keys are checked with their provider and kept in a private store on the host, and what each key page does with them.
 - [Voices](voices.md). Curated voices per provider, custom IDs, and changing the voice during a call.
 - [Local speech](local-speech.md). No speech key: streaming Moonshine with Kokoro, Piper, or Pocket TTS on your machine; use a local model too for an offline call.
-- [Just a model](model-only.md). One API key or a local Ollama, no agent.
+- [Just a model](model-only.md). Talk to local and hosted models, including abliterated Qwen3 on MLX.
 - [Multi-participant rooms](multi-participant-rooms.md). Discord rooms with more than one human or bot.
 - [Voice UX standard](voice-ux-standard.md). The shipped conversation rules and the fixtures that lock them.
 - [Voice speech patterns](voice-speech-patterns.md). Wake words, stop words, and pronunciation rules.

@@ -1,14 +1,38 @@
-# Just a model: `type = "model"`
+# Just a model
 
-Talk to a model directly. No agent framework, no tools, no files. One API key
-from OpenRouter, OpenAI, Anthropic, or any OpenAI-compatible endpoint, or a
-model already pulled into a local Ollama, and you are on a call in a couple of
-minutes.
+Talk directly to a local or hosted model without giving it tools or file access.
 
-This is the on-ramp and the diagnostic baseline. It is not the product. When
-you want the thing on the call to read your repo or run a command, pick an
-agent in `sleeptalk settings`; that is what the agent adapters are for, and
-this adapter never grows tools.
+## Talk to an abliterated model
+
+Use **Just a model** with **Cascade** so your chosen model writes every answer.
+Hybrid uses an OpenAI voice model for the conversation. For an offline call
+after setup, choose **Local speech** (English) and call from the same computer.
+Cloud speech sends audio or reply text to the speech provider.
+
+### Apple silicon quickstart
+
+With [uv](https://docs.astral.sh/uv/) installed, start this server in a separate terminal.
+The first run downloads MLX and the [4-bit Josiefied Qwen3 model](https://huggingface.co/mlx-community/Josiefied-Qwen3-0.6B-abliterated-v2-4bit).
+Leave it running during your call.
+
+```sh
+uv run --no-project --python 3.12 --with mlx-lm mlx_lm.server --model mlx-community/Josiefied-Qwen3-0.6B-abliterated-v2-4bit --port 18367
+```
+
+1. Run `sleeptalk` in the terminal. Choose **Just a model**.
+2. On the GitHub development version select **MLX** and accept the default model. On PyPI 0.1.0 choose **Other OpenAI-compatible endpoint**. Enter `http://127.0.0.1:18367/v1` and the exact model ID `mlx-community/Josiefied-Qwen3-0.6B-abliterated-v2-4bit`. Leave the key blank. Use terminal setup for this step because the 0.1.0 browser form requires a key.
+3. Choose Cascade and your speech provider. Start a call and ask a question, then ask a follow-up. If the model check is inconclusive, try the first turn with the server running. MLX can stream replies even when the model list does not confirm the ID.
+
+### Compatibility
+
+| Server | How to connect | Coverage |
+| --- | --- | --- |
+| MLX on Apple silicon | Use the command above | Josiefied Qwen3 0.6B v2, 4-bit. Two synthetic speech turns with Moonshine and Kokoro, including a follow-up |
+| Ollama | Pull your chosen model, then select **Ollama** and its exact installed tag | Local model discovery and streaming tested with a simulated server |
+| LM Studio or another compatible server | Choose **Other** and enter the server's OpenAI-compatible base URL and model ID | Requires streaming chat completions. Individual models vary |
+
+Abliteration describes how the model was modified. Response behavior depends on
+the model, its chat template and any hosting provider. Sleeptalk does not modify the weights.
 
 ## What it does
 
@@ -34,7 +58,7 @@ this adapter never grows tools.
 `sleeptalk` lists it last under "Which agent harness do you want to talk to?" as
 **Just a model**. The step asks for:
 
-1. **Vendor**: OpenRouter (default), OpenAI, Anthropic, Ollama, or another
+1. **Vendor**: OpenRouter (default), OpenAI, Anthropic, Ollama, MLX, or another
    OpenAI-compatible endpoint, for which you paste the base URL.
 2. **Model name**, prefilled per vendor. For Ollama the step lists the models
    you have pulled and you pick one.
@@ -66,7 +90,7 @@ endpoint it was verified against.
 
 ```toml
 agent_type = "model"
-model_vendor = "openrouter"      # openrouter | openai | anthropic | other
+model_vendor = "openrouter"      # openrouter | openai | anthropic | ollama | mlx | other
 model = "anthropic/claude-opus-5"
 model_key = "sk-or-..."          # stored privately, never written to the profile or .env
 # model_base_url = "https://api.groq.com/openai/v1"   # only for model_vendor = "other"
@@ -118,6 +142,7 @@ stored key answers for the selected model.
 | OpenAI | `openai-completions` | `https://api.openai.com/v1` |
 | Anthropic | `anthropic-messages` | `https://api.anthropic.com` |
 | Ollama | `openai-completions` | `http://127.0.0.1:11434/v1` (no key) |
+| MLX | `openai-completions` | `http://127.0.0.1:18367/v1` (no key) |
 | Other | `openai-completions` | any canonical HTTPS base URL, or `http://` on loopback |
 
 Keys are not pattern-matched. The live probe is the check.
