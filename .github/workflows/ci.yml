@@ -141,6 +141,9 @@ jobs:
           PY
 
       - name: Prove release artifacts outside the checkout
+        # Keep the wheel proof independent of previously cached model files.
+        env:
+          UV_CACHE_DIR: ${{ runner.temp }}/wheel-proof-cache
         run: bash scripts/prove_release_wheel.sh
 
       - name: Upload artifacts, checksums, build record, and rollback record
